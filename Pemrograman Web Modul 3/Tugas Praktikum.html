@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Sweet Crumbs Bakery</title>
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/css/bootstrap.min.css" rel="stylesheet"/>
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@400;600&display=swap" rel="stylesheet"/>
+  <style>
+    /* ===== VARIABEL WARNA ===== */
+    :root {
+      --br: #5C3D2E;
+      --gd: #C9933A;
+      --cr: #FDF6EC;
+    }
+
+    /* ===== GLOBAL ===== */
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--cr);
+      color: #2B1A10;
+    }
+
+    /* ===== NAVBAR ===== */
+    .navbar { background: var(--br) !important; }
+    .navbar-brand {
+      font-family: 'Playfair Display', serif;
+      color: var(--gd) !important;
+      font-size: 1.5rem;
+    }
+    .navbar-brand span { color: #fff; }
+    .nav-link { color: rgba(255,255,255,.8) !important; }
+    .nav-link:hover { color: var(--gd) !important; }
+    .navbar-toggler { border-color: var(--gd); }
+    .navbar-toggler-icon {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3E%3Cpath stroke='%23C9933A' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3E%3C/svg%3E");
+    }
+
+    /* ===== HERO ===== */
+    .hero {
+      min-height: 88vh;
+      display: flex;
+      align-items: center;
+      position: relative;
+      background: #1a0e08;
+    }
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background: url('latar belakang.jpg') center/cover;
+      opacity: .4;
+    }
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.2rem, 5vw, 4.5rem);
+      color: #fff;
+    }
+    .hero h1 em { color: var(--gd); font-style: italic; }
+    .hero p { color: rgba(255,255,255,.7); }
+    .btn-gd {
+      background: var(--gd);
+      color: #fff;
+      border: none;
+      padding: .7rem 1.8rem;
+      border-radius: 50px;
+      font-weight: 600;
+      transition: .25s;
+      text-decoration: none;
+      display: inline-block;
+    }
+    .btn-gd:hover {
+      filter: brightness(1.15);
+      color: #fff;
+      transform: translateY(-2px);
+    }
+
+    /* ===== ABOUT + TABEL ===== */
+    #about { padding: 5rem 0; background: #FEFAF4; }
+    #about img {
+      border-radius: 14px;
+      width: 100%;
+      object-fit: cover;
+      max-height: 380px;
+      box-shadow: 6px 10px 30px rgba(92,61,46,.2);
+    }
+    .sec-title { font-family: 'Playfair Display', serif; color: var(--br); }
+    .sec-eye {
+      font-size: .7rem;
+      font-weight: 700;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--gd);
+    }
+    table thead { background: var(--br); color: #fff; }
+    table td:first-child { font-weight: 600; color: var(--br); }
+    table tr:hover { background: #F5E6C8; }
+
+    /* ===== CARD PRODUK ===== */
+    #services { padding: 5rem 0; }
+    .card {
+      border: none;
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 4px 18px rgba(92,61,46,.1);
+      transition: .3s;
+      height: 100%;
+    }
+    .card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 14px 36px rgba(92,61,46,.18);
+    }
+    .card img { height: 200px; object-fit: cover; transition: .4s; }
+    .card:hover img { transform: scale(1.06); }
+    .card-img-top-wrap { overflow: hidden; }
+    .cat {
+      font-size: .65rem;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--gd);
+    }
+    .card-title { font-family: 'Playfair Display', serif; color: var(--br); }
+    .btn-card {
+      border: 2px solid var(--br);
+      color: var(--br);
+      background: none;
+      border-radius: 50px;
+      padding: .45rem 1.2rem;
+      font-weight: 600;
+      font-size: .85rem;
+      transition: .25s;
+      cursor: pointer;
+    }
+    .btn-card:hover {
+      background: var(--gd);
+      border-color: var(--gd);
+      color: #fff;
+      transform: translateY(-2px);
+    }
+
+    /* ===== CONTACT SECTION ===== */
+    #contact { padding: 5rem 0; background: #FEFAF4; }
+    .contact-box {
+      background: #fff;
+      border-radius: 14px;
+      padding: 2.5rem;
+      box-shadow: 0 4px 20px rgba(92,61,46,.08);
+    }
+    .form-control:focus {
+      border-color: var(--gd);
+      box-shadow: 0 0 0 .2rem rgba(201,147,58,.2);
+    }
+    .form-label { font-weight: 600; color: var(--br); }
+    .btn-submit {
+      background: var(--br);
+      color: #fff;
+      border: none;
+      padding: .7rem 2rem;
+      border-radius: 50px;
+      font-weight: 600;
+      transition: .25s;
+      width: 100%;
+    }
+    .btn-submit:hover {
+      background: var(--gd);
+      transform: translateY(-2px);
+    }
+
+    /* ===== ANIMASI SCROLL REVEAL ===== */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity .6s ease, transform .6s ease;
+    }
+    .reveal.show {
+      opacity: 1;
+      transform: none;
+    }
+
+    /* ===== FOOTER ===== */
+    footer {
+      background: #2B1A10;
+      color: rgba(255,255,255,.6);
+      padding: 2.5rem 0 1.5rem;
+    }
+    footer .brand { font-family: 'Playfair Display', serif; color: var(--gd); font-size: 1.3rem; }
+    footer a { color: rgba(255,255,255,.55); text-decoration: none; }
+    footer a:hover { color: var(--gd); }
+    .copy {
+      border-top: 1px solid rgba(255,255,255,.1);
+      margin-top: 1.5rem;
+      padding-top: 1rem;
+      font-size: .8rem;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+<!-- ===== NAVBAR ===== -->
+<nav class="navbar navbar-expand-lg sticky-top" id="home">
+  <div class="container">
+    <a class="navbar-brand" href="#home">🥐 Sweet<span>Crumbs</span></a>
+    <!-- Tombol hamburger untuk layar kecil -->
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <!-- Menu navigasi -->
+    <div class="collapse navbar-collapse" id="nav">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+        <li class="nav-item"><a class="nav-link" href="#services">Services</a></li>
+        <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- ===== HERO SECTION ===== -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="container position-relative">
+    <div class="col-lg-7">
+      <p class="sec-eye mb-2">Handcrafted Since 2010</p>
+      <h1 class="mb-3">Taste the Art of<br><em>Real Baking</em></h1>
+      <p class="mb-4">Dari dapur kami ke meja makan Anda — bahan pilihan, resep autentik, dan cinta yang tak pernah habis.</p>
+      <a href="#services" class="btn-gd">Lihat Produk</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== ABOUT + TABEL PERUSAHAAN ===== -->
+<section id="about">
+  <div class="container">
+    <div class="row g-5 align-items-center">
+
+      <!-- Foto about perusahaan -->
+      <div class="col-lg-5 reveal">
+        <img src="about.jpg" alt="Tim Sweet Crumbs Bakery"/>
+      </div>
+
+      <!-- Tabel informasi perusahaan -->
+      <div class="col-lg-7 reveal">
+        <p class="sec-eye">Tentang Kami</p>
+        <h2 class="sec-title mb-3">Bakery Lokal, Standar Internasional</h2>
+        <p class="mb-4" style="color:#7a6050">Sweet Crumbs Bakery hadir sejak 2010 di Balikpapan dengan komitmen menghadirkan bakeri berkualitas dari bahan-bahan lokal pilihan, tanpa pengawet.</p>
+        <div class="table-responsive">
+          <table class="table table-bordered">
+            <thead>
+              <tr><th>Keterangan</th><th>Detail</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Nama Perusahaan</td><td>Sweet Crumbs Bakery</td></tr>
+              <tr><td>Tahun Berdiri</td><td>2010</td></tr>
+              <tr><td>Jumlah Karyawan</td><td>85 Orang</td></tr>
+              <tr><td>Lokasi Kantor</td><td>Jl. Sudirman No. 42, Balikpapan, Kaltim</td></tr>
+              <tr><td>Email</td><td>hello@sweetcrumbs.id</td></tr>
+              <tr><td>Telepon</td><td>+62 542 123 4567</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ===== CARD PRODUK / SERVICES ===== -->
+<section id="services">
+  <div class="container">
+    <div class="text-center mb-5 reveal">
+      <p class="sec-eye">Produk Unggulan</p>
+      <h2 class="sec-title">Dibuat Setiap Hari</h2>
+    </div>
+    <div class="row g-4">
+
+      <!-- Card 1: Roti -->
+      <div class="col-md-4 reveal">
+        <div class="card">
+          <div class="card-img-top-wrap">
+            <img src="roti.jpg" alt="Roti Artisan"/>
+          </div>
+          <div class="card-body">
+            <p class="cat">Bread & Artisan</p>
+            <h5 class="card-title">Roti Artisan Sourdough</h5>
+            <p class="card-text" style="color:#7a6050;font-size:.88rem">Difermentasi 24 jam dengan starter alami. Kulit renyah, remah lembut — sempurna untuk sarapan.</p>
+            <button class="btn-card">Selengkapnya &rarr;</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 2: Cake -->
+      <div class="col-md-4 reveal">
+        <div class="card">
+          <div class="card-img-top-wrap">
+            <img src="cake.jpg" alt="Custom Cake"/>
+          </div>
+          <div class="card-body">
+            <p class="cat">Celebration Cakes</p>
+            <h5 class="card-title">Custom Birthday Cake</h5>
+            <p class="card-text" style="color:#7a6050;font-size:.88rem">Dikustomisasi sesuai tema dan rasa favorit. Dibuat segar di hari yang sama dengan dekorasi tangan.</p>
+            <button class="btn-card">Selengkapnya &rarr;</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 3: Cookies -->
+      <div class="col-md-4 reveal">
+        <div class="card">
+          <div class="card-img-top-wrap">
+            <img src="cookies.jpg" alt="Cookies Box"/>
+          </div>
+          <div class="card-body">
+            <p class="cat">Cookies & Treats</p>
+            <h5 class="card-title">Premium Cookies Box</h5>
+            <p class="card-text" style="color:#7a6050;font-size:.88rem">Kotak kue 12 varian — choco-chip, matcha, almond cranberry. Hadiah terbaik di setiap momen.</p>
+            <button class="btn-card">Selengkapnya &rarr;</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ===== CONTACT SECTION ===== -->
+<section id="contact">
+  <div class="container">
+    <div class="text-center mb-5 reveal">
+      <p class="sec-eye">Hubungi Kami</p>
+      <h2 class="sec-title">Kami Siap Melayani Anda</h2>
+    </div>
+    <div class="row g-4 justify-content-center">
+
+      <!-- Form kontak -->
+      <div class="col-lg-6 reveal">
+        <div class="contact-box">
+          <h5 class="sec-title mb-4">Kirim Pesan</h5>
+          <div class="mb-3">
+            <label class="form-label">Nama Lengkap</label>
+            <input type="text" class="form-control" id="nama" placeholder="Masukkan nama Anda"/>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Email</label>
+            <input type="email" class="form-control" id="email" placeholder="nama@email.com"/>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Pesan</label>
+            <textarea class="form-control" id="pesan" rows="4" placeholder="Tulis pesan Anda..."></textarea>
+          </div>
+          <button class="btn-submit" onclick="kirimPesan()">Kirim Pesan</button>
+        </div>
+      </div>
+
+      <!-- Info kontak -->
+      <div class="col-lg-4 reveal">
+        <div class="contact-box">
+          <h5 class="sec-title mb-4">Info Kontak</h5>
+          <p>📍 Jl. Sudirman No. 42<br>Balikpapan, Kalimantan Timur</p>
+          <p>📞 +62 542 123 4567</p>
+          <p>📧 hello@sweetcrumbs.id</p>
+          <p>🕐 Senin–Sabtu: 07.00–21.00<br>Minggu: 08.00–18.00</p>
+          <div class="mt-3">
+            <a href="#" class="me-3" style="color:var(--gd);font-weight:600">Instagram</a>
+            <a href="#" class="me-3" style="color:var(--gd);font-weight:600">Facebook</a>
+            <a href="#" style="color:var(--gd);font-weight:600">TikTok</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <div class="container">
+    <div class="row g-4">
+
+      <!-- Brand -->
+      <div class="col-md-4">
+        <div class="brand mb-2">🥐 Sweet<span style="color:#fff">Crumbs</span></div>
+        <p style="font-size:.85rem">Bakery artisan lokal yang menghadirkan cita rasa autentik dengan bahan berkualitas dan proses yang jujur.</p>
+      </div>
+
+      <!-- Navigasi -->
+      <div class="col-md-4">
+        <p style="color:#fff;font-weight:600" class="mb-2">Navigasi</p>
+        <ul class="list-unstyled" style="font-size:.87rem">
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+
+      <!-- Kontak singkat -->
+      <div class="col-md-4">
+        <p style="color:#fff;font-weight:600" class="mb-2">Kontak</p>
+        <ul class="list-unstyled" style="font-size:.87rem">
+          <li>📧 hello@sweetcrumbs.id</li>
+          <li>📞 +62 542 123 4567</li>
+          <li>📍 Jl. Sudirman No.42, Balikpapan</li>
+        </ul>
+      </div>
+
+    </div>
+    <!-- Hak cipta -->
+    <div class="copy">© 2025 Sweet Crumbs Bakery. All rights reserved.</div>
+  </div>
+</footer>
+
+<!-- Bootstrap 5 JS -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/js/bootstrap.bundle.min.js"></script>
+<script>
+  // ===== SMOOTH SCROLL =====
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const t = document.querySelector(a.getAttribute('href'));
+      if (t) { e.preventDefault(); t.scrollIntoView({ behavior: 'smooth' }); }
+      const nav = document.querySelector('.navbar-collapse');
+      if (nav.classList.contains('show')) bootstrap.Collapse.getInstance(nav)?.hide();
+    });
+  });
+
+  // ===== SCROLL REVEAL ANIMASI =====
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('show'), i * 120);
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // ===== TOMBOL SELENGKAPNYA =====
+  document.querySelectorAll('.btn-card').forEach(btn => {
+    btn.addEventListener('click', function () {
+      const title = this.closest('.card').querySelector('.card-title').textContent;
+      alert(`Produk: ${title}\nHubungi kami via WhatsApp untuk pemesanan!`);
+    });
+  });
+
+  // ===== FORM KONTAK =====
+  function kirimPesan() {
+    const nama = document.getElementById('nama').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const pesan = document.getElementById('pesan').value.trim();
+    if (!nama || !email || !pesan) {
+      alert('Mohon lengkapi semua field terlebih dahulu!');
+      return;
+    }
+    alert(`Terima kasih, ${nama}!\nPesan Anda telah terkirim. Kami akan membalas ke ${email} segera.`);
+    document.getElementById('nama').value = '';
+    document.getElementById('email').value = '';
+    document.getElementById('pesan').value = '';
+  }
+</script>
+</body>
+</html>
